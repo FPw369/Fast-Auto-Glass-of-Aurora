@@ -17,7 +17,7 @@ export const TRANSLATIONS = {
       headlineAccent: 'Mobile Auto Glass',
       headlineEnd: 'Right to Your Door.',
       subtitle:
-        'Windshield replacement for cars, SUVs, commercial trucks & semi-trailers — plus power window regulator repair and panoramic roof glass. Ask for Mario — Se habla Español.',
+        'Vehicle windshield replacement for cars, SUVs, commercial trucks, and semi-trailers — plus power window regulator and sunroof repair. Se habla Español.',
       ctaCall: 'Call (331) 454-1670',
       ctaWhatsapp: 'WhatsApp Quote',
       ctaQuote: 'Get a Free Quote',
@@ -250,7 +250,7 @@ export const TRANSLATIONS = {
       headlineAccent: 'Servicio a Domicilio',
       headlineEnd: 'Rápido y Confiable.',
       subtitle:
-        'Instalamos parabrisas para toda clase de automóvil, camionetas, camiones y trailers. Arreglamos elevadores de ventanas y techos panorámicos. Pregunte por Mario.',
+        'Reemplazo de parabrisas para autos, SUVs, camiones comerciales y tráilers — además de reparación de elevadores de ventanas y quemacocos. Se habla español e inglés.',
       ctaCall: 'Llamar (331) 454-1670',
       ctaWhatsapp: 'Cotizar por WhatsApp',
       ctaQuote: 'Pedir Cotización Gratis',
