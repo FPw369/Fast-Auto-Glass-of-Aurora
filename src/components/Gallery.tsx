@@ -64,7 +64,6 @@ export function Gallery() {
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               {t.gallery.title}
             </h2>
-            <p className="mt-3 text-base text-slate-600">{t.gallery.subtitle}</p>
           </div>
 
           <div

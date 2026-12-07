@@ -3,7 +3,7 @@
 Bilingual (**English / Español**) mobile-first website for **Fast Auto Glass** in Aurora, Illinois.
 
 - **Phone / WhatsApp:** (331) 454-1670 (Ask for Mario)
-- **Email:** queca8894@gmail.com
+- **Email:** FastAutoGlassAurora@gmail.com
 - **Facebook:** https://www.facebook.com/fastautoglass1066/
 
 ## Features

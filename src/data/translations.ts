@@ -119,8 +119,6 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'Real Installations',
       title: 'See Our Work Around Aurora & Beyond',
-      subtitle:
-        'Real photos grouped by vehicle and job — click any project card to browse every angle.',
       filters: {
         all: 'All Jobs',
         cars: 'Cars & SUVs',
@@ -167,8 +165,6 @@ export const TRANSLATIONS = {
     quote: {
       eyebrow: 'Free Estimate',
       title: 'Get Your Fast Auto Glass Quote',
-      subtitle:
-        'Fill out your vehicle details below to send an instant message to Mario on WhatsApp or by Email — or call directly right now.',
       directTitle: 'Prefer to Reach Mario Directly?',
       directSubtitle: 'Fastest response by phone call or WhatsApp message.',
       callLabel: 'Call or Text Mario',
@@ -353,8 +349,6 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'Trabajos Reales',
       title: 'Vea Nuestro Trabajo en Aurora y Alrededores',
-      subtitle:
-        'Fotos reales agrupadas por vehículo y trabajo — haga clic en cualquier proyecto para ver todas sus fotos.',
       filters: {
         all: 'Todos',
         cars: 'Autos y SUVs',
@@ -401,8 +395,6 @@ export const TRANSLATIONS = {
     quote: {
       eyebrow: 'Cotización Sin Compromiso',
       title: 'Pida su Cotización Gratis Hoy',
-      subtitle:
-        'Llene los datos de su vehículo abajo para enviarle un mensaje directo a Mario por WhatsApp o correo — o llame ahora mismo.',
       directTitle: '¿Prefiere Hablar Directo con Mario?',
       directSubtitle: 'Respuesta más rápida por llamada o mensaje de WhatsApp.',
       callLabel: 'Llamar o Mensaje a Mario',

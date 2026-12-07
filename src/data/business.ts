@@ -4,7 +4,7 @@ export const BUSINESS = {
   phoneDisplay: '(331) 454-1670',
   phoneHref: 'tel:+13314541670',
   whatsappNumber: '13314541670',
-  email: 'queca8894@gmail.com',
+  email: 'FastAutoGlassAurora@gmail.com',
   facebookUrl: 'https://www.facebook.com/fastautoglass1066/',
   location: 'Aurora, IL',
   sinceYear: '2016',

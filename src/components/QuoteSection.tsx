@@ -146,7 +146,6 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             {t.quote.title}
           </h2>
-          <p className="mt-3 text-base text-slate-600">{t.quote.subtitle}</p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
