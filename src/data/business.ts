@@ -76,7 +76,7 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     id: 'maserati-ghibli',
     category: 'cars',
     coverPosition: 'center center',
-    photos: [1, 3, 4, 5, 7, 9, 10].map((n) => ({
+    photos: [3, 4, 5, 7, 9, 10, 1].map((n) => ({
       src: `/images/jobs/maserati-${n}.jpg`,
     })),
     en: {
@@ -97,10 +97,10 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     category: 'trucks',
     coverPosition: 'center 30%',
     photos: [
+      { src: '/images/jobs/kenworth-3.jpg' },
       { src: '/images/commercial-truck-oswego.jpg' },
-      ...[3, 6, 8].map((n) => ({
-        src: `/images/jobs/kenworth-${n}.jpg`,
-      })),
+      { src: '/images/jobs/kenworth-6.jpg' },
+      { src: '/images/jobs/kenworth-8.jpg' },
     ],
     en: {
       title: 'Kenworth Commercial Semi-Truck',
@@ -143,11 +143,11 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     category: 'cars',
     coverPosition: 'center center',
     photos: [
+      { src: '/images/jobs/classic-4.jpg' },
       { src: '/images/classic-car.jpg' },
       { src: '/images/urethane-prep.jpg' },
-      ...[3, 4, 5].map((n) => ({
-        src: `/images/jobs/classic-${n}.jpg`,
-      })),
+      { src: '/images/jobs/classic-3.jpg' },
+      { src: '/images/jobs/classic-5.jpg' },
     ],
     en: {
       title: 'Burgundy Classic Coupe Glass Install',

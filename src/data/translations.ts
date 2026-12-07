@@ -14,7 +14,7 @@ export const TRANSLATIONS = {
     hero: {
       badge: 'Aurora, IL & Fox Valley • Since 2016',
       headlineStart: 'Fast, Reliable',
-      headlineAccent: 'Mobile Auto Glass',
+      headlineAccent: 'Mobile Auto Glass Repair',
       headlineEnd: 'Right to Your Door.',
       subtitle:
         'Vehicle windshield replacement for cars, SUVs, commercial trucks, and semi-trailers — plus power window regulator and sunroof repair. Se habla Español.',
@@ -112,7 +112,7 @@ export const TRANSLATIONS = {
         {
           num: '03',
           title: 'Mobile or Aurora Install',
-          desc: 'We come straight to your driveway, workplace, or truck yard and complete a clean, safe installation.',
+          desc: 'We come straight to your driveway, workplace, or truck yard and complete a clean, safe installation in under an hour.',
         },
       ],
     },
@@ -172,9 +172,9 @@ export const TRANSLATIONS = {
       whatsappSub: 'Send a photo of your cracked glass for an even faster quote',
       emailLabel: 'Email',
       locationLabel: 'Based In',
-      locationValue: 'Aurora, IL & Mobile Service to Surrounding Areas',
+      locationValue: 'Aurora, IL & surrounding areas',
       hoursLabel: 'Availability',
-      hoursValue: 'Open Daily • Always Open for Calls & Messages',
+      hoursValue: 'Mon-Sat • Always Open for Calls & Messages',
       facebookLabel: 'Follow on Facebook',
       facebookSub: 'See our latest jobs & updates',
       form: {
@@ -243,9 +243,9 @@ export const TRANSLATIONS = {
     },
     hero: {
       badge: 'Aurora, IL y Alrededores • Desde 2016',
-      headlineStart: 'Parabrisas y Vidrios',
-      headlineAccent: 'Servicio a Domicilio',
-      headlineEnd: 'Rápido y Confiable.',
+      headlineStart: 'Reparación de Vidrios para Autos',
+      headlineAccent: 'Servicio Móvil Rápido y Confiable',
+      headlineEnd: 'Hasta Su Puerta.',
       subtitle:
         'Reemplazo de parabrisas para autos, SUVs, camiones comerciales y tráilers — además de reparación de elevadores de ventanas y quemacocos. Se habla español e inglés.',
       ctaCall: 'Llamar (331) 454-1670',
@@ -342,7 +342,7 @@ export const TRANSLATIONS = {
         {
           num: '03',
           title: 'Instalación a Domicilio o en Aurora',
-          desc: 'Llegamos a su casa, trabajo o yarda de camiones para dejar su vidrio listo y bien sellado.',
+          desc: 'Llegamos directamente a su casa, trabajo o yarda de camiones y realizamos una instalación limpia y segura en menos de una hora.',
         },
       ],
     },
@@ -402,9 +402,9 @@ export const TRANSLATIONS = {
       whatsappSub: 'Puede mandar foto del vidrio dañado para cotizar aún más rápido',
       emailLabel: 'Correo Electrónico',
       locationLabel: 'Ubicación',
-      locationValue: 'Aurora, IL y Servicio a Domicilio en Alrededores',
+      locationValue: 'Aurora, IL y alrededores',
       hoursLabel: 'Horario',
-      hoursValue: 'Abierto Todos los Días • Llamadas y WhatsApp',
+      hoursValue: 'Lun-Sáb • Siempre Abierto para Llamadas y Mensajes',
       facebookLabel: 'Síganos en Facebook',
       facebookSub: 'Vea nuestros trabajos más recientes',
       form: {
