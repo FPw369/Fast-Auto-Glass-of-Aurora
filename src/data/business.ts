@@ -26,166 +26,243 @@ export const BUSINESS = {
 
 export type GalleryCategory = 'all' | 'cars' | 'trucks' | 'mobile';
 
-export interface GalleryItem {
-  id: string;
+export interface GalleryPhoto {
   src: string;
-  category: Exclude<GalleryCategory, 'all'>;
   objectPosition?: string;
+}
+
+export interface GalleryJobGroup {
+  id: string;
+  category: Exclude<GalleryCategory, 'all'>;
+  coverPosition?: string;
+  photos: GalleryPhoto[];
   en: {
     title: string;
     caption: string;
     tag: string;
+    date: string;
   };
   es: {
     title: string;
     caption: string;
     tag: string;
+    date: string;
   };
 }
 
-export const GALLERY_ITEMS: GalleryItem[] = [
+export const GALLERY_GROUPS: GalleryJobGroup[] = [
   {
-    id: 'trackhawk-finished',
-    src: '/images/trackhawk-finished.jpg',
+    id: 'trackhawk',
     category: 'cars',
-    objectPosition: 'center center',
+    coverPosition: 'center center',
+    photos: [
+      { src: '/images/trackhawk-finished.jpg' },
+      { src: '/images/trackhawk-progress.jpg' },
+    ],
     en: {
       title: '2019 Jeep Grand Cherokee Trackhawk',
-      caption: 'Completed mobile windshield installation right alongside our white Ford Transit service van.',
+      caption: 'Completed mobile windshield replacement right alongside our white Ford Transit service van.',
       tag: 'SUV / Performance',
+      date: 'Nov 2022',
     },
     es: {
       title: 'Jeep Grand Cherokee Trackhawk 2019',
-      caption: 'Instalación de parabrisas a domicilio terminada junto a nuestra camioneta de servicio móvil.',
+      caption: 'Reemplazo de parabrisas a domicilio junto a nuestra camioneta de servicio móvil.',
       tag: 'SUV / Deportivo',
+      date: 'Nov 2022',
     },
   },
   {
-    id: 'hero-golf-r',
-    src: '/images/hero-golf-r.jpg',
+    id: 'maserati-ghibli',
     category: 'cars',
-    objectPosition: 'center 35%',
+    coverPosition: 'center center',
+    photos: Array.from({ length: 11 }, (_, i) => ({
+      src: `/images/jobs/maserati-${i + 1}.jpg`,
+    })),
     en: {
-      title: 'Volkswagen Golf R Windshield Prep',
-      caption: 'Careful frame preparation and urethane application before setting a brand-new windshield.',
-      tag: 'Car Windshield',
+      title: 'Maserati Ghibli Windshield Replacement',
+      caption: 'Full in-shop windshield removal, frame prep, and precision installation on a dark gray Maserati Ghibli.',
+      tag: 'Luxury Sedan',
+      date: 'Jun 2018',
     },
     es: {
-      title: 'Preparación de Parabrisas — VW Golf R',
-      caption: 'Preparación cuidadosa del marco y aplicación de uretano antes de instalar el parabrisas nuevo.',
-      tag: 'Parabrisas de Auto',
+      title: 'Parabrisas de Maserati Ghibli',
+      caption: 'Retiro completo, preparación del marco e instalación de precisión en nuestro taller para un Maserati Ghibli.',
+      tag: 'Auto de Lujo',
+      date: 'Jun 2018',
     },
   },
   {
-    id: 'semi-truck-snow',
-    src: '/images/semi-truck-snow.jpg',
+    id: 'kenworth-semi',
     category: 'trucks',
-    objectPosition: 'center 35%',
+    coverPosition: 'center 30%',
+    photos: [
+      { src: '/images/commercial-truck-oswego.jpg' },
+      ...Array.from({ length: 7 }, (_, i) => ({
+        src: `/images/jobs/kenworth-${i + 2}.jpg`,
+      })),
+    ],
     en: {
-      title: 'Volvo Semi-Truck — Winter Mobile Service',
-      caption: 'On-site commercial semi-truck windshield installation in Illinois snow. Rain, sun, or snow — we get it done.',
-      tag: 'Semi-Truck',
+      title: 'Kenworth Commercial Semi-Truck',
+      caption: 'On-site mobile windshield replacement for a white Kenworth tractor-trailer fleet in the Aurora / Oswego area.',
+      tag: 'Semi-Truck / Fleet',
+      date: 'Mar 2020',
     },
     es: {
-      title: 'Tráiler Volvo — Servicio en Invierno',
-      caption: 'Instalación de parabrisas para tráiler comercial en la nieve. Trabajando con lluvia, sol o nieve.',
-      tag: 'Tráiler / Camión',
+      title: 'Tráiler Comercial Kenworth',
+      caption: 'Reemplazo móvil en sitio para un tráiler Kenworth de flotilla comercial en el área de Aurora / Oswego.',
+      tag: 'Tráiler / Flotilla',
+      date: 'Mar 2020',
     },
   },
   {
-    id: 'commercial-truck-oswego',
-    src: '/images/commercial-truck-oswego.jpg',
-    category: 'trucks',
-    objectPosition: 'center 30%',
-    en: {
-      title: 'Commercial Fleet Truck — Oswego, IL',
-      caption: 'On-site mobile glass replacement for heavy commercial trucks and local transport fleets.',
-      tag: 'Commercial Fleet',
-    },
-    es: {
-      title: 'Camión Comercial — Oswego, IL',
-      caption: 'Reemplazo móvil de parabrisas en sitio para camiones pesados y flotillas comerciales.',
-      tag: 'Flotilla Comercial',
-    },
-  },
-  {
-    id: 'tucson-roof',
-    src: '/images/tucson-roof.jpg',
+    id: 'tucson-panoramic',
     category: 'cars',
-    objectPosition: 'center 25%',
+    coverPosition: 'center 25%',
+    photos: [
+      { src: '/images/tucson-roof.jpg' },
+      ...Array.from({ length: 6 }, (_, i) => ({
+        src: `/images/jobs/tucson-${i + 2}.jpg`,
+      })),
+    ],
     en: {
       title: 'Hyundai Tucson Panoramic Roof Glass',
-      caption: 'Mario installing and sealing a panoramic roof assembly inside our Aurora service bay.',
+      caption: 'Step-by-step removal, cleaning, and watertight sealing of a panoramic sunroof assembly in our Aurora shop.',
       tag: 'Panoramic Roof',
+      date: 'Dec 2020',
     },
     es: {
       title: 'Techo Panorámico — Hyundai Tucson',
-      caption: 'Mario instalando y sellando un techo panorámico en nuestro taller en Aurora.',
+      caption: 'Retiro, limpieza y sellado hermético paso a paso de un techo panorámico en nuestro taller en Aurora.',
       tag: 'Techo Panorámico',
+      date: 'Dic 2020',
     },
   },
   {
-    id: 'classic-car',
-    src: '/images/classic-car.jpg',
+    id: 'classic-coupe',
     category: 'cars',
-    objectPosition: 'center center',
+    coverPosition: 'center center',
+    photos: [
+      { src: '/images/classic-car.jpg' },
+      { src: '/images/urethane-prep.jpg' },
+      ...Array.from({ length: 7 }, (_, i) => ({
+        src: `/images/jobs/classic-${i + 3}.jpg`,
+      })),
+    ],
     en: {
-      title: 'Classic Coupe Windshield Install',
-      caption: 'Precision handling with heavy-duty suction tools for vintage and specialty vehicles.',
+      title: 'Burgundy Classic Coupe Glass Install',
+      caption: 'Careful molding, urethane bead prep, and precision suction-cup placement for a vintage coupe.',
       tag: 'Classic Car',
+      date: 'Jun 2020',
     },
     es: {
       title: 'Instalación en Auto Clásico',
-      caption: 'Manejo de precisión con herramientas profesionales para vehículos clásicos y especiales.',
+      caption: 'Preparación cuidadosa de molduras, uretano y colocación de precisión para un auto clásico.',
       tag: 'Auto Clásico',
+      date: 'Jun 2020',
     },
   },
   {
-    id: 'trackhawk-progress',
-    src: '/images/trackhawk-progress.jpg',
-    category: 'mobile',
-    objectPosition: 'center center',
+    id: 'ryder-box-truck',
+    category: 'trucks',
+    coverPosition: 'center center',
+    photos: Array.from({ length: 5 }, (_, i) => ({
+      src: `/images/jobs/ryder-${i + 1}.jpg`,
+    })),
     en: {
-      title: 'Fully Stocked Mobile Service Van',
-      caption: 'Our mobile units arrive ready with glass racks, professional tools, and OEM-grade adhesives.',
+      title: 'Ryder Commercial Box Truck',
+      caption: 'Commercial cabover box truck windshield replacement completed on-site to keep deliveries moving.',
+      tag: 'Box Truck',
+      date: 'Sep 2019',
+    },
+    es: {
+      title: 'Camión Comercial Ryder',
+      caption: 'Cambio de parabrisas en sitio para camión comercial de carga para evitar retrasos en sus entregas.',
+      tag: 'Camión de Carga',
+      date: 'Sep 2019',
+    },
+  },
+  {
+    id: 'chevy-blazer',
+    category: 'cars',
+    coverPosition: 'center center',
+    photos: Array.from({ length: 7 }, (_, i) => ({
+      src: `/images/jobs/blazer-${i + 1}.jpg`,
+    })),
+    en: {
+      title: 'Chevrolet Blazer Rear & Side Glass',
+      caption: 'Mobile rear liftgate and quarter-glass cleanup and replacement right on the customer’s property.',
+      tag: 'Rear & Side Glass',
+      date: 'Nov 2017',
+    },
+    es: {
+      title: 'Vidrio Trasero y Lateral — Chevy Blazer',
+      caption: 'Limpieza y reemplazo móvil de vidrio trasero y lateral directamente en la propiedad del cliente.',
+      tag: 'Vidrio Trasero / Lateral',
+      date: 'Nov 2017',
+    },
+  },
+  {
+    id: 'volvo-semi-snow',
+    category: 'trucks',
+    coverPosition: 'center 35%',
+    photos: [
+      { src: '/images/semi-truck-snow.jpg' },
+      { src: '/images/jobs/semi-snow-2.jpg' },
+    ],
+    en: {
+      title: 'Volvo Semi-Truck — Winter Snow Service',
+      caption: 'On-site semi-truck windshield installation in Illinois winter snow. Rain, sun, or snow — we show up.',
+      tag: 'Winter Mobile',
+      date: 'Feb 2021',
+    },
+    es: {
+      title: 'Tráiler Volvo — Servicio en Nieve',
+      caption: 'Instalación de parabrisas para tráiler en plena nieve. Trabajando con lluvia, sol o nieve.',
+      tag: 'Móvil en Invierno',
+      date: 'Feb 2021',
+    },
+  },
+  {
+    id: 'golf-r-and-vans',
+    category: 'mobile',
+    coverPosition: 'center 35%',
+    photos: [
+      { src: '/images/hero-golf-r.jpg' },
+      { src: '/images/mario-van.jpg' },
+    ],
+    en: {
+      title: 'VW Golf R & Fast Auto Glass Mobile Fleet',
+      caption: 'Precision urethane prep on a Volkswagen Golf R plus Mario with our signature blue mobile service van.',
       tag: 'Mobile Service',
+      date: 'Sep 2022',
     },
     es: {
-      title: 'Unidad Móvil Totalmente Equipada',
-      caption: 'Nuestras camionetas llegan listas con cristales, herramientas profesionales y selladores de alta calidad.',
+      title: 'VW Golf R y Unidades Móviles',
+      caption: 'Preparación de uretano en un Volkswagen Golf R y Mario junto a nuestra camioneta azul de servicio.',
       tag: 'Servicio a Domicilio',
+      date: 'Sep 2022',
     },
   },
   {
-    id: 'urethane-prep',
-    src: '/images/urethane-prep.jpg',
+    id: 'winter-lot-prep',
     category: 'mobile',
-    objectPosition: 'center 25%',
+    coverPosition: 'center 25%',
+    photos: [
+      { src: '/images/jobs/winter-prep-1.jpg' },
+      { src: '/images/jobs/winter-prep-2.jpg' },
+    ],
     en: {
-      title: 'Precision Urethane Sealing',
-      caption: 'Even, factory-spec adhesive bead application on a dedicated glass stand for a watertight seal.',
-      tag: 'Craftsmanship',
+      title: 'On-Site Mobile Glass Prep',
+      caption: 'Portable glass stand setup outdoors in winter so every replacement windshield is prepped cleanly.',
+      tag: 'Mobile Prep',
+      date: 'Dec 2016',
     },
     es: {
-      title: 'Sellado de Precisión con Uretano',
-      caption: 'Aplicación uniforme de adhesivo profesional sobre soporte de vidrio para un sello hermético.',
-      tag: 'Calidad de Instalación',
-    },
-  },
-  {
-    id: 'mario-van',
-    src: '/images/mario-van.jpg',
-    category: 'mobile',
-    objectPosition: 'center 35%',
-    en: {
-      title: 'Mario & Our Blue Mobile Service Van',
-      caption: 'Serving Aurora and nearby suburbs since 2016. Call or text Mario directly at (331) 454-1670.',
-      tag: 'Meet Mario',
-    },
-    es: {
-      title: 'Mario y Nuestra Camioneta Azul Móvil',
-      caption: 'Sirviendo a Aurora y áreas cercanas desde 2016. Llame o envíe mensaje directo a Mario al (331) 454-1670.',
-      tag: 'Conoce a Mario',
+      title: 'Preparación Móvil en Sitio',
+      caption: 'Mesa portátil para preparar cada parabrisas nuevo con limpieza y precisión directamente en su ubicación.',
+      tag: 'Preparación Móvil',
+      date: 'Dic 2016',
     },
   },
 ];

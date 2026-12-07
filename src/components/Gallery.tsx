@@ -1,48 +1,50 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { GALLERY_ITEMS, type GalleryCategory } from '../data/business';
+import { GALLERY_GROUPS, type GalleryCategory, type GalleryJobGroup } from '../data/business';
 
 const CATEGORIES: GalleryCategory[] = ['all', 'cars', 'trucks', 'mobile'];
 
 export function Gallery() {
   const { lang, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('all');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeGroup, setActiveGroup] = useState<GalleryJobGroup | null>(null);
+  const [photoIndex, setPhotoIndex] = useState(0);
 
-  const filteredItems =
+  const filteredGroups =
     activeCategory === 'all'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+      ? GALLERY_GROUPS
+      : GALLERY_GROUPS.filter((group) => group.category === activeCategory);
 
-  const activeItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
+  const totalPhotosCount = filteredGroups.reduce((sum, g) => sum + g.photos.length, 0);
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!activeGroup) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setLightboxIndex(null);
+        setActiveGroup(null);
       } else if (e.key === 'ArrowRight') {
-        setLightboxIndex((prev) =>
-          prev === null ? null : (prev + 1) % filteredItems.length
-        );
+        setPhotoIndex((prev) => (prev + 1) % activeGroup.photos.length);
       } else if (e.key === 'ArrowLeft') {
-        setLightboxIndex((prev) =>
-          prev === null
-            ? null
-            : (prev - 1 + filteredItems.length) % filteredItems.length
+        setPhotoIndex(
+          (prev) => (prev - 1 + activeGroup.photos.length) % activeGroup.photos.length
         );
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIndex, filteredItems.length]);
+  }, [activeGroup]);
 
   const handleCategoryChange = (cat: GalleryCategory) => {
     setActiveCategory(cat);
-    setLightboxIndex(null);
+    setActiveGroup(null);
+  };
+
+  const openGroup = (group: GalleryJobGroup, startIdx = 0) => {
+    setActiveGroup(group);
+    setPhotoIndex(startIdx);
   };
 
   return (
@@ -51,9 +53,14 @@ export function Gallery() {
         {/* Header + Filter Pills */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-700">
-              {t.gallery.eyebrow}
-            </p>
+            <div className="flex items-center gap-2.5">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-700">
+                {t.gallery.eyebrow}
+              </p>
+              <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-800 border border-blue-100">
+                {totalPhotosCount} {t.gallery.photosWord}
+              </span>
+            </div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               {t.gallery.title}
             </h2>
@@ -87,77 +94,144 @@ export function Gallery() {
           </div>
         </div>
 
-        {/* Photo Grid */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((item, idx) => {
-            const copy = item[lang];
+        {/* Grouped Job Cards Grid */}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredGroups.map((group) => {
+            const copy = group[lang];
+            const cover = group.photos[0];
+            const previewPhotos = group.photos.slice(0, 4);
+            const extraCount = group.photos.length - previewPhotos.length;
+
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-left shadow-sm transition hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
-                aria-label={`${t.gallery.viewPhoto}: ${copy.title}`}
+              <article
+                key={group.id}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden">
+                {/* Cover Image Button */}
+                <button
+                  type="button"
+                  onClick={() => openGroup(group, 0)}
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+                  aria-label={`${t.gallery.viewAlbum}: ${copy.title}`}
+                >
                   <img
-                    src={item.src}
+                    src={cover.src}
                     alt={copy.title}
                     loading="lazy"
-                    style={{ objectPosition: item.objectPosition ?? 'center center' }}
+                    style={{ objectPosition: group.coverPosition ?? 'center center' }}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                </div>
 
-                {/* Subtle bottom gradient caption */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-4 pt-12">
-                  <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-200 backdrop-blur-sm">
-                    {copy.tag}
+                  {/* Photo Count Pill */}
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/75 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                    <Images className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
+                    <span>
+                      {group.photos.length} {t.gallery.photosWord}
+                    </span>
                   </span>
-                  <h3 className="mt-1.5 text-sm font-bold text-white sm:text-base">
-                    {copy.title}
-                  </h3>
-                </div>
 
-                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/60 text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
-                  <Expand className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </button>
+                  {/* Expand Icon */}
+                  <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/65 text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
+                    <Expand className="h-4 w-4" aria-hidden="true" />
+                  </span>
+
+                  {/* Bottom Tag + Title Overlay */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-4 pt-12">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-200 backdrop-blur-sm">
+                        {copy.tag}
+                      </span>
+                      <span className="text-[11px] font-medium text-slate-300">
+                        {copy.date}
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 text-sm font-bold text-white sm:text-base">
+                      {copy.title}
+                    </h3>
+                  </div>
+                </button>
+
+                {/* Neat Job Details + Mini Grouped Thumbnail Strip */}
+                <div className="flex flex-1 flex-col justify-between p-4">
+                  <p className="text-xs leading-relaxed text-slate-600 line-clamp-2">
+                    {copy.caption}
+                  </p>
+
+                  <div className="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                    <div className="flex items-center gap-1.5">
+                      {previewPhotos.map((photo, idx) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => openGroup(group, idx)}
+                          className="relative h-10 w-10 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 transition hover:ring-2 hover:ring-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+                          aria-label={`${copy.title} (${idx + 1}/${group.photos.length})`}
+                        >
+                          <img
+                            src={photo.src}
+                            alt=""
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </button>
+                      ))}
+                      {extraCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => openGroup(group, 4)}
+                          className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-xs font-extrabold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
+                          aria-label={`${t.gallery.viewAlbum}: +${extraCount}`}
+                        >
+                          +{extraCount}
+                        </button>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openGroup(group, 0)}
+                      className="text-xs font-bold text-blue-700 hover:text-blue-900 whitespace-nowrap cursor-pointer"
+                    >
+                      {t.gallery.viewAlbum} →
+                    </button>
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>
       </div>
 
-      {/* Accessible Lightbox Modal */}
-      {activeItem && lightboxIndex !== null && (
+      {/* Grouped Job Lightbox Modal */}
+      {activeGroup && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/92 p-3 sm:p-5 backdrop-blur-sm animate-fade-in"
           role="dialog"
           aria-modal="true"
-          aria-label={activeItem[lang].title}
-          onClick={() => setLightboxIndex(null)}
+          aria-label={activeGroup[lang].title}
+          onClick={() => setActiveGroup(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl"
+            className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-white sm:px-5">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="rounded-full bg-blue-600/30 px-2.5 py-0.5 text-xs font-semibold text-sky-300 shrink-0">
-                  {activeItem[lang].tag}
+                  {activeGroup[lang].tag}
                 </span>
                 <p className="truncate text-sm font-bold sm:text-base">
-                  {activeItem[lang].title}
+                  {activeGroup[lang].title}
                 </p>
               </div>
               <div className="flex items-center gap-3 shrink-0">
-                <span className="text-xs font-medium text-slate-400">
-                  {lightboxIndex + 1} / {filteredItems.length}
+                <span className="text-xs font-semibold text-slate-300">
+                  {photoIndex + 1} / {activeGroup.photos.length}
                 </span>
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex(null)}
+                  onClick={() => setActiveGroup(null)}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
                   aria-label={t.gallery.close}
                 >
@@ -166,21 +240,22 @@ export function Gallery() {
               </div>
             </div>
 
-            {/* Image Stage */}
-            <div className="relative flex max-h-[70vh] items-center justify-center bg-black">
+            {/* Main Photo Stage */}
+            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black p-2">
               <img
-                src={activeItem.src}
-                alt={activeItem[lang].title}
-                className="max-h-[70vh] w-auto object-contain"
+                src={activeGroup.photos[photoIndex].src}
+                alt={`${activeGroup[lang].title} — ${photoIndex + 1}`}
+                className="max-h-[58vh] w-auto object-contain"
               />
 
-              {filteredItems.length > 1 && (
+              {activeGroup.photos.length > 1 && (
                 <>
                   <button
                     type="button"
                     onClick={() =>
-                      setLightboxIndex(
-                        (lightboxIndex - 1 + filteredItems.length) % filteredItems.length
+                      setPhotoIndex(
+                        (photoIndex - 1 + activeGroup.photos.length) %
+                          activeGroup.photos.length
                       )
                     }
                     className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white hover:bg-slate-900 cursor-pointer"
@@ -191,7 +266,7 @@ export function Gallery() {
                   <button
                     type="button"
                     onClick={() =>
-                      setLightboxIndex((lightboxIndex + 1) % filteredItems.length)
+                      setPhotoIndex((photoIndex + 1) % activeGroup.photos.length)
                     }
                     className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white hover:bg-slate-900 cursor-pointer"
                     aria-label={t.gallery.next}
@@ -202,9 +277,39 @@ export function Gallery() {
               )}
             </div>
 
-            {/* Caption Bar */}
-            <div className="px-5 py-4 text-sm text-slate-300">
-              {activeItem[lang].caption}
+            {/* Caption + Thumbnail Strip */}
+            <div className="border-t border-white/10 bg-slate-950/70 px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                <p>{activeGroup[lang].caption}</p>
+                <span className="text-slate-400 font-medium">{activeGroup[lang].date}</span>
+              </div>
+
+              {activeGroup.photos.length > 1 && (
+                <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                  {activeGroup.photos.map((photo, idx) => {
+                    const isCurrent = idx === photoIndex;
+                    return (
+                      <button
+                        key={photo.src}
+                        type="button"
+                        onClick={() => setPhotoIndex(idx)}
+                        className={`h-14 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition cursor-pointer ${
+                          isCurrent
+                            ? 'border-sky-400 ring-2 ring-sky-400/40 opacity-100'
+                            : 'border-transparent opacity-60 hover:opacity-100'
+                        }`}
+                        aria-label={`${activeGroup[lang].title} ${idx + 1}`}
+                      >
+                        <img
+                          src={photo.src}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
