@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { GALLERY_GROUPS, type GalleryCategory, type GalleryJobGroup } from '../data/business';
 
-const CATEGORIES: GalleryCategory[] = ['all', 'cars', 'trucks', 'mobile'];
+const CATEGORIES: GalleryCategory[] = ['all', 'cars', 'trucks'];
 
 export function Gallery() {
   const { lang, t } = useLanguage();

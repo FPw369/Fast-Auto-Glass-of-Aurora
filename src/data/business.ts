@@ -24,7 +24,7 @@ export const BUSINESS = {
   ],
 } as const;
 
-export type GalleryCategory = 'all' | 'cars' | 'trucks' | 'mobile';
+export type GalleryCategory = 'all' | 'cars' | 'trucks';
 
 export interface GalleryPhoto {
   src: string;
@@ -145,7 +145,7 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     photos: [
       { src: '/images/classic-car.jpg' },
       { src: '/images/urethane-prep.jpg' },
-      ...Array.from({ length: 7 }, (_, i) => ({
+      ...Array.from({ length: 4 }, (_, i) => ({
         src: `/images/jobs/classic-${i + 3}.jpg`,
       })),
     ],
@@ -159,6 +159,28 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
       title: 'Instalación en Auto Clásico',
       caption: 'Preparación cuidadosa de molduras, uretano y colocación de precisión para un auto clásico.',
       tag: 'Auto Clásico',
+      date: 'Jun 2020',
+    },
+  },
+  {
+    id: 'classic-mustang',
+    category: 'cars',
+    coverPosition: 'center center',
+    photos: [
+      { src: '/images/jobs/classic-7.jpg' },
+      { src: '/images/jobs/classic-8.jpg' },
+      { src: '/images/jobs/classic-9.jpg' },
+    ],
+    en: {
+      title: 'Classic Red Ford Mustang',
+      caption: 'Windshield and glass installation for a classic red Ford Mustang with careful trim and paint protection.',
+      tag: 'Classic Mustang',
+      date: 'Jun 2020',
+    },
+    es: {
+      title: 'Ford Mustang Clásico Rojo',
+      caption: 'Instalación de parabrisas para un Ford Mustang clásico rojo con cuidado especial de molduras y pintura.',
+      tag: 'Mustang Clásico',
       date: 'Jun 2020',
     },
   },
@@ -221,48 +243,6 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
       caption: 'Instalación de parabrisas para tráiler en plena nieve. Trabajando con lluvia, sol o nieve.',
       tag: 'Móvil en Invierno',
       date: 'Feb 2021',
-    },
-  },
-  {
-    id: 'golf-r-and-vans',
-    category: 'mobile',
-    coverPosition: 'center 35%',
-    photos: [
-      { src: '/images/hero-golf-r.jpg' },
-      { src: '/images/mario-van.jpg' },
-    ],
-    en: {
-      title: 'VW Golf R & Fast Auto Glass Mobile Fleet',
-      caption: 'Precision urethane prep on a Volkswagen Golf R plus Mario with our signature blue mobile service van.',
-      tag: 'Mobile Service',
-      date: 'Sep 2022',
-    },
-    es: {
-      title: 'VW Golf R y Unidades Móviles',
-      caption: 'Preparación de uretano en un Volkswagen Golf R y Mario junto a nuestra camioneta azul de servicio.',
-      tag: 'Servicio a Domicilio',
-      date: 'Sep 2022',
-    },
-  },
-  {
-    id: 'winter-lot-prep',
-    category: 'mobile',
-    coverPosition: 'center 25%',
-    photos: [
-      { src: '/images/jobs/winter-prep-1.jpg' },
-      { src: '/images/jobs/winter-prep-2.jpg' },
-    ],
-    en: {
-      title: 'On-Site Mobile Glass Prep',
-      caption: 'Portable glass stand setup outdoors in winter so every replacement windshield is prepped cleanly.',
-      tag: 'Mobile Prep',
-      date: 'Dec 2016',
-    },
-    es: {
-      title: 'Preparación Móvil en Sitio',
-      caption: 'Mesa portátil para preparar cada parabrisas nuevo con limpieza y precisión directamente en su ubicación.',
-      tag: 'Preparación Móvil',
-      date: 'Dic 2016',
     },
   },
 ];
