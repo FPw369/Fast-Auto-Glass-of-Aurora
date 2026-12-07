@@ -6,9 +6,9 @@ export const TRANSLATIONS = {
     nav: {
       services: 'Services',
       gallery: 'Our Work',
-      about: 'About Mario',
+      about: 'About Fast AG',
       quote: 'Free Quote',
-      callNow: 'Call Mario',
+      callNow: 'Call Us',
       mobileTagline: 'Mobile Service • Aurora, IL',
     },
     hero: {
@@ -22,13 +22,13 @@ export const TRANSLATIONS = {
       ctaWhatsapp: 'WhatsApp Quote',
       ctaQuote: 'Get a Free Quote',
       whatsappPrefill:
-        'Hi Mario! I found Fast Auto Glass online and would like a quote for auto glass service.',
+        'Hi Fast Auto Glass! I found you online and would like a quote for auto glass service.',
       trust1Title: 'Mobile Service',
       trust1Desc: 'Home, work, or roadside',
       trust2Title: 'All Vehicles',
       trust2Desc: 'Cars, trucks & semi-trailers',
       trust3Title: 'Se Habla Español',
-      trust3Desc: 'Direct service with Mario',
+      trust3Desc: 'English & Spanish service',
       floatingBadgeTitle: 'Rain, Sun, or Snow',
       floatingBadgeSub: 'Mobile vans serving Aurora & nearby areas',
     },
@@ -102,7 +102,7 @@ export const TRANSLATIONS = {
         {
           num: '01',
           title: 'Call, WhatsApp, or Send Info',
-          desc: 'Tell Mario your vehicle year, make, model, and which glass or window regulator needs work.',
+          desc: 'Tell us your vehicle year, make, model, and which glass or window regulator needs work.',
         },
         {
           num: '02',
@@ -133,11 +133,11 @@ export const TRANSLATIONS = {
     },
     about: {
       eyebrow: 'Local, Honest & Bilingual',
-      title: 'Personal Service — Just Ask for Mario',
+      title: 'Local, Honest & Dependable Auto Glass Service',
       body1:
         'Since 2016, Fast Auto Glass has helped drivers, families, and commercial truck operators across Aurora, Oswego, and the Fox Valley get safe, affordable auto glass service without the hassle of big chains.',
       body2:
-        'Whether it is shining sun, pouring rain, or Illinois winter snow, our mobile service vans show up ready to work. You talk directly with Mario from your first quote to the final inspection.',
+        'Whether it is shining sun, pouring rain, or Illinois winter snow, our mobile service vans show up ready to work — delivering personal, direct service from your first quote to the final inspection.',
       highlights: [
         'Serving Aurora & Chicagoland suburbs since 2016',
         'Mobile service in rain, sun, or snow',
@@ -160,14 +160,14 @@ export const TRANSLATIONS = {
         },
       ],
       areasTitle: 'Proudly Serving Aurora & Nearby Areas',
-      areasSubtitle: 'Not sure if we come to your town? Call or WhatsApp Mario — we cover surrounding areas too.',
+      areasSubtitle: 'Not sure if we come to your town? Call or WhatsApp us — we cover surrounding areas too.',
     },
     quote: {
       eyebrow: 'Free Estimate',
       title: 'Get Your Fast Auto Glass Quote',
-      directTitle: 'Prefer to Reach Mario Directly?',
+      directTitle: 'Prefer to Reach Us Directly?',
       directSubtitle: 'Fastest response by phone call or WhatsApp message.',
-      callLabel: 'Call or Text Mario',
+      callLabel: 'Call or Text Fast Auto Glass',
       whatsappLabel: 'Chat on WhatsApp',
       whatsappSub: 'Send a photo of your cracked glass for an even faster quote',
       emailLabel: 'Email',
@@ -214,15 +214,15 @@ export const TRANSLATIONS = {
         validationError: 'Please enter your name, phone number, and vehicle year/make/model.',
         readyTitle: 'Your quote message is ready!',
         readyDesc:
-          'If WhatsApp or your email app did not open automatically, you can copy the message below or call Mario directly at (331) 454-1670.',
+          'If WhatsApp or your email app did not open automatically, you can copy the message below or call us directly at (331) 454-1670.',
       },
     },
     footer: {
       description:
         'Mobile windshield replacement for cars, trucks, and semi-trailers, window regulator repair, and panoramic roof glass in Aurora, IL and surrounding areas.',
       quickLinks: 'Quick Links',
-      contactHeading: 'Contact Mario',
-      seHabla: 'Se Habla Español — Ask for Mario',
+      contactHeading: 'Contact Us',
+      seHabla: 'Se Habla Español — Aurora, IL',
       rights: 'Fast Auto Glass • Aurora, IL. All rights reserved.',
     },
     stickyMobile: {
@@ -236,9 +236,9 @@ export const TRANSLATIONS = {
     nav: {
       services: 'Servicios',
       gallery: 'Trabajos',
-      about: 'Conoce a Mario',
+      about: 'Sobre Fast AG',
       quote: 'Cotización Gratis',
-      callNow: 'Llamar a Mario',
+      callNow: 'Llámenos',
       mobileTagline: 'Servicio a Domicilio • Aurora, IL',
     },
     hero: {
@@ -252,13 +252,13 @@ export const TRANSLATIONS = {
       ctaWhatsapp: 'Cotizar por WhatsApp',
       ctaQuote: 'Pedir Cotización Gratis',
       whatsappPrefill:
-        '¡Hola Mario! Vi la página de Fast Auto Glass y me gustaría pedir una cotización.',
+        '¡Hola Fast Auto Glass! Vi su página y me gustaría pedir una cotización.',
       trust1Title: 'Servicio a Domicilio',
       trust1Desc: 'Vamos a su casa, trabajo o taller',
       trust2Title: 'Todo Tipo de Vehículo',
       trust2Desc: 'Autos, camiones y trailers',
-      trust3Title: 'Atención Directa',
-      trust3Desc: 'Pregunte directamente por Mario',
+      trust3Title: 'Atención Bilingüe',
+      trust3Desc: 'Servicio en español e inglés',
       floatingBadgeTitle: 'Lluvia, Sol o Nieve',
       floatingBadgeSub: 'Unidades móviles en Aurora y alrededores',
     },
@@ -332,7 +332,7 @@ export const TRANSLATIONS = {
         {
           num: '01',
           title: 'Llame o Envíe WhatsApp',
-          desc: 'Compártale a Mario el año, marca y modelo de su vehículo y qué vidrio o elevador necesita arreglar.',
+          desc: 'Compártanos el año, marca y modelo de su vehículo y qué vidrio o elevador necesita arreglar.',
         },
         {
           num: '02',
@@ -363,11 +363,11 @@ export const TRANSLATIONS = {
     },
     about: {
       eyebrow: 'Servicio Local y Honesto',
-      title: 'Trato Directo y Confiable — Pregunte por Mario',
+      title: 'Servicio Local, Honesto y Confiable',
       body1:
         'Desde 2016, en Fast Auto Glass hemos ayudado a familias, conductores y choferes de camiones en Aurora, Oswego y todo el Fox Valley con servicio de parabrisas rápido y a buen precio.',
       body2:
-        'Trabajando con lluvia, sol o nieve — siempre agradecidos por su confianza. Desde la cotización hasta la entrega final, usted habla directamente con Mario.',
+        'Trabajando con lluvia, sol o nieve — siempre agradecidos por su confianza. Le brindamos trato directo y atención personalizada desde la cotización hasta la entrega final.',
       highlights: [
         'Sirviendo a Aurora y suburbios cercanos desde 2016',
         'Trabajando con lluvia, sol o nieve',
@@ -390,14 +390,14 @@ export const TRANSLATIONS = {
         },
       ],
       areasTitle: 'Servicio en Aurora y Ciudades Cercanas',
-      areasSubtitle: '¿No ve su ciudad en la lista? Llame o escriba a Mario por WhatsApp — cubrimos áreas cercanas.',
+      areasSubtitle: '¿No ve su ciudad en la lista? Llámenos o escríbanos por WhatsApp — cubrimos áreas cercanas.',
     },
     quote: {
       eyebrow: 'Cotización Sin Compromiso',
       title: 'Pida su Cotización Gratis Hoy',
-      directTitle: '¿Prefiere Hablar Directo con Mario?',
+      directTitle: '¿Prefiere Hablar Directamente con Nosotros?',
       directSubtitle: 'Respuesta más rápida por llamada o mensaje de WhatsApp.',
-      callLabel: 'Llamar o Mensaje a Mario',
+      callLabel: 'Llamar o Enviar Mensaje',
       whatsappLabel: 'Escribir por WhatsApp',
       whatsappSub: 'Puede mandar foto del vidrio dañado para cotizar aún más rápido',
       emailLabel: 'Correo Electrónico',
@@ -444,15 +444,15 @@ export const TRANSLATIONS = {
         validationError: 'Por favor ingrese su nombre, teléfono y año/marca/modelo del vehículo.',
         readyTitle: '¡Su mensaje de cotización está listo!',
         readyDesc:
-          'Si WhatsApp o su correo no se abrió automáticamente, puede copiar el mensaje abajo o llamar directo a Mario al (331) 454-1670.',
+          'Si WhatsApp o su correo no se abrió automáticamente, puede copiar el mensaje abajo o llamarnos directo al (331) 454-1670.',
       },
     },
     footer: {
       description:
         'Instalación de parabrisas para autos, camiones y trailers, reparación de elevadores y techos panorámicos con servicio a domicilio en Aurora, IL y alrededores.',
       quickLinks: 'Enlaces Rápidos',
-      contactHeading: 'Contactar a Mario',
-      seHabla: 'Se Habla Español — Pregunte por Mario',
+      contactHeading: 'Contáctenos',
+      seHabla: 'Se Habla Español — Aurora, IL',
       rights: 'Fast Auto Glass • Aurora, IL. Todos los derechos reservados.',
     },
     stickyMobile: {

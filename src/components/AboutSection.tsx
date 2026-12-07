@@ -21,7 +21,7 @@ export function AboutSection() {
               />
               <div className="mt-2 flex items-center justify-between rounded-2xl bg-slate-900 px-4 py-3 text-white">
                 <div>
-                  <p className="text-sm font-bold">Mario • Fast Auto Glass</p>
+                  <p className="text-sm font-bold">Fast Auto Glass • {BUSINESS.location}</p>
                   <p className="text-xs text-blue-300">{BUSINESS.phoneDisplay}</p>
                 </div>
                 <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300">

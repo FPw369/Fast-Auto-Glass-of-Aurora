@@ -60,7 +60,7 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
 
     if (lang === 'es') {
       return [
-        'Hola Mario (Fast Auto Glass), solicito una cotización:',
+        'Hola Fast Auto Glass, solicito una cotización:',
         `• Nombre: ${name.trim()}`,
         `• Teléfono: ${phone.trim()}`,
         `• Tipo de vehículo: ${vehicleTypeLabel}`,
@@ -75,7 +75,7 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
     }
 
     return [
-      'Hi Mario (Fast Auto Glass), I would like a free quote:',
+      'Hi Fast Auto Glass, I would like a free quote:',
       `• Name: ${name.trim()}`,
       `• Phone: ${phone.trim()}`,
       `• Vehicle Type: ${vehicleTypeLabel}`,
