@@ -76,8 +76,8 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     id: 'maserati-ghibli',
     category: 'cars',
     coverPosition: 'center center',
-    photos: Array.from({ length: 11 }, (_, i) => ({
-      src: `/images/jobs/maserati-${i + 1}.jpg`,
+    photos: [1, 3, 4, 5, 7, 9, 10].map((n) => ({
+      src: `/images/jobs/maserati-${n}.jpg`,
     })),
     en: {
       title: 'Maserati Ghibli Windshield Replacement',
@@ -98,8 +98,8 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     coverPosition: 'center 30%',
     photos: [
       { src: '/images/commercial-truck-oswego.jpg' },
-      ...Array.from({ length: 7 }, (_, i) => ({
-        src: `/images/jobs/kenworth-${i + 2}.jpg`,
+      ...[3, 6, 8].map((n) => ({
+        src: `/images/jobs/kenworth-${n}.jpg`,
       })),
     ],
     en: {
@@ -121,8 +121,8 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     coverPosition: 'center 25%',
     photos: [
       { src: '/images/tucson-roof.jpg' },
-      ...Array.from({ length: 6 }, (_, i) => ({
-        src: `/images/jobs/tucson-${i + 2}.jpg`,
+      ...[3, 4, 5, 6, 7].map((n) => ({
+        src: `/images/jobs/tucson-${n}.jpg`,
       })),
     ],
     en: {
@@ -145,8 +145,8 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     photos: [
       { src: '/images/classic-car.jpg' },
       { src: '/images/urethane-prep.jpg' },
-      ...Array.from({ length: 4 }, (_, i) => ({
-        src: `/images/jobs/classic-${i + 3}.jpg`,
+      ...[3, 4, 5].map((n) => ({
+        src: `/images/jobs/classic-${n}.jpg`,
       })),
     ],
     en: {
@@ -188,7 +188,7 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     id: 'ryder-box-truck',
     category: 'trucks',
     coverPosition: 'center center',
-    photos: Array.from({ length: 5 }, (_, i) => ({
+    photos: Array.from({ length: 4 }, (_, i) => ({
       src: `/images/jobs/ryder-${i + 1}.jpg`,
     })),
     en: {
@@ -208,7 +208,7 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     id: 'chevy-blazer',
     category: 'cars',
     coverPosition: 'center center',
-    photos: Array.from({ length: 7 }, (_, i) => ({
+    photos: Array.from({ length: 6 }, (_, i) => ({
       src: `/images/jobs/blazer-${i + 1}.jpg`,
     })),
     en: {
