@@ -1,9 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Check,
+  CheckCircle2,
   Clock,
   Copy,
   Facebook,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -20,6 +22,8 @@ interface QuoteSectionProps {
 type VehicleTypeKey = 'car' | 'suv' | 'truck' | 'classic';
 type ServiceKey = 'windshield' | 'commercial' | 'regulator' | 'panoramic' | 'classic' | 'mobile';
 
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${BUSINESS.email}`;
+
 export function QuoteSection({ selectedService }: QuoteSectionProps) {
   const { lang, t } = useLanguage();
 
@@ -31,8 +35,10 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
   const [locationType, setLocationType] = useState<'mobile' | 'shop'>('mobile');
   const [city, setCity] = useState('');
   const [notes, setNotes] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [showPreview, setShowPreview] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -98,41 +104,73 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
     return true;
   };
 
-  const handleWhatsAppSubmit = (e: FormEvent) => {
+  const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    const msg = buildFormattedMessage();
-    setShowPreview(true);
-    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+    if (honeypot) return;
+
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `New Quote Request: ${vehicleInfo.trim()} (${name.trim()})`,
+          _template: 'table',
+          _captcha: 'false',
+          Name: name.trim(),
+          Phone: phone.trim(),
+          'Vehicle Type': t.quote.form.vehicleTypes[vehicleType],
+          Vehicle: vehicleInfo.trim(),
+          Service: t.quote.form.services[service],
+          Preference:
+            locationType === 'mobile' ? t.quote.form.mobileOption : t.quote.form.shopOption,
+          'City / ZIP': city.trim() || 'Not provided',
+          Notes: notes.trim() || 'None',
+          Language: lang === 'es' ? 'Español' : 'English',
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        success?: string | boolean;
+      } | null;
+
+      if (!response.ok || (data && data.success === 'false')) {
+        throw new Error('Submission failed');
+      }
+
+      setIsSubmitted(true);
+    } catch {
+      setError(t.quote.form.submitError);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleEmailSubmit = () => {
+  const handleWhatsAppSubmit = () => {
     if (!validate()) return;
     const msg = buildFormattedMessage();
-    setShowPreview(true);
-    const subject =
-      lang === 'es'
-        ? `Cotización Fast Auto Glass — ${vehicleInfo.trim()}`
-        : `Fast Auto Glass Quote Request — ${vehicleInfo.trim()}`;
-    window.location.href = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(msg)}`;
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
   };
 
   const handleCopy = async () => {
     if (!validate()) return;
     const msg = buildFormattedMessage();
-    setShowPreview(true);
     try {
       await navigator.clipboard.writeText(msg);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // clipboard fallback not required; summary box is visible
+      // clipboard fallback not required
     }
   };
 
-  const previewMessage = showPreview ? buildFormattedMessage() : null;
+  const previewMessage = isSubmitted ? buildFormattedMessage() : null;
 
   const directWhatsApp = buildWhatsAppUrl(t.hero.whatsappPrefill);
 
@@ -248,7 +286,18 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
 
           {/* Right Quick Quote Builder Form */}
           <div className="rounded-3xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm sm:p-8 lg:col-span-7">
-            <form onSubmit={handleWhatsAppSubmit} noValidate className="space-y-5">
+            <form onSubmit={handleFormSubmit} noValidate className="space-y-5">
+              {/* Honeypot spam trap */}
+              <input
+                type="text"
+                name="_honey"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -436,19 +485,29 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
                 <button
                   type="submit"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500 cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 disabled:opacity-70 cursor-pointer"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>{t.quote.form.sendWhatsapp}</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>{t.quote.form.sending}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>{t.quote.form.sendQuote}</span>
+                    </>
+                  )}
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleEmailSubmit}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 cursor-pointer"
+                  onClick={handleWhatsAppSubmit}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500 cursor-pointer"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>{t.quote.form.sendEmail}</span>
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{t.quote.form.sendWhatsapp}</span>
                 </button>
 
                 <button
@@ -473,9 +532,10 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
               {/* Confirmation Preview */}
               {previewMessage && (
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 animate-fade-in">
-                  <p className="text-sm font-extrabold text-emerald-900">
-                    {t.quote.form.readyTitle}
-                  </p>
+                  <div className="flex items-center gap-2 text-emerald-900">
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                    <p className="text-sm font-extrabold">{t.quote.form.readyTitle}</p>
+                  </div>
                   <p className="mt-1 text-xs text-emerald-800">
                     {t.quote.form.readyDesc}
                   </p>

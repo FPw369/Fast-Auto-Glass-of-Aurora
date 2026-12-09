@@ -207,14 +207,17 @@ export const TRANSLATIONS = {
         cityPlaceholder: 'e.g. Aurora, Oswego, Naperville',
         notesLabel: 'Extra Details (Optional)',
         notesPlaceholder: 'Rain sensor, heated glass, window stuck down, urgent timing, etc.',
-        sendWhatsapp: 'Send Quote via WhatsApp',
-        sendEmail: 'Send via Email',
+        sendQuote: 'Submit Quote Request',
+        sending: 'Sending...',
+        sendWhatsapp: 'Send via WhatsApp',
         copySummary: 'Copy Message',
         copied: 'Copied!',
         validationError: 'Please enter your name, phone number, and vehicle year/make/model.',
-        readyTitle: 'Your quote message is ready!',
+        submitError:
+          'Could not send right now. Please try WhatsApp or call us directly at (331) 454-1670.',
+        readyTitle: 'Quote request sent!',
         readyDesc:
-          'If WhatsApp or your email app did not open automatically, you can copy the message below or call us directly at (331) 454-1670.',
+          'Thank you! Your quote details have been sent to FastAutoGlassAurora@gmail.com. We will get back to you shortly — or call (331) 454-1670 for immediate help.',
       },
     },
     footer: {
@@ -437,14 +440,17 @@ export const TRANSLATIONS = {
         cityPlaceholder: 'Ej. Aurora, Oswego, Naperville',
         notesLabel: 'Detalles Adicionales (Opcional)',
         notesPlaceholder: 'Sensor de lluvia, ventana atascada, urgencia, etc.',
-        sendWhatsapp: 'Enviar Cotización por WhatsApp',
-        sendEmail: 'Enviar por Correo',
+        sendQuote: 'Enviar Solicitud de Cotización',
+        sending: 'Enviando...',
+        sendWhatsapp: 'Enviar por WhatsApp',
         copySummary: 'Copiar Mensaje',
         copied: '¡Copiado!',
         validationError: 'Por favor ingrese su nombre, teléfono y año/marca/modelo del vehículo.',
-        readyTitle: '¡Su mensaje de cotización está listo!',
+        submitError:
+          'No se pudo enviar en este momento. Por favor use WhatsApp o llámenos directo al (331) 454-1670.',
+        readyTitle: '¡Solicitud de cotización enviada!',
         readyDesc:
-          'Si WhatsApp o su correo no se abrió automáticamente, puede copiar el mensaje abajo o llamarnos directo al (331) 454-1670.',
+          '¡Gracias! Sus datos se enviaron a FastAutoGlassAurora@gmail.com. Le responderemos pronto — o llame al (331) 454-1670 para atención inmediata.',
       },
     },
     footer: {
