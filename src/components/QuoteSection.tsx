@@ -190,8 +190,19 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
           {/* Left Direct Contact Cards */}
           <div className="space-y-4 lg:col-span-5">
             <div className="rounded-3xl bg-[#0B1528] p-6 text-white shadow-lg sm:p-7">
-              <h3 className="text-xl font-extrabold">{t.quote.directTitle}</h3>
-              <p className="mt-1.5 text-sm text-slate-300">{t.quote.directSubtitle}</p>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm">
+                  <img
+                    src="/images/logo.png"
+                    alt="Fast Auto Glass"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold leading-tight">{t.quote.directTitle}</h3>
+                </div>
+              </div>
+              <p className="text-sm text-slate-300">{t.quote.directSubtitle}</p>
 
               <div className="mt-6 space-y-3">
                 {/* Call Mario */}
