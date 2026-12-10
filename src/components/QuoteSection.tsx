@@ -138,15 +138,17 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
 
       const data = (await response.json().catch(() => null)) as {
         success?: string | boolean;
+        message?: string;
       } | null;
 
-      if (!response.ok || (data && data.success === 'false')) {
-        throw new Error('Submission failed');
+      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
+        throw new Error(data?.message || t.quote.form.submitError);
       }
 
       setIsSubmitted(true);
-    } catch {
-      setError(t.quote.form.submitError);
+    } catch (err) {
+      const msg = err instanceof Error && err.message ? err.message : t.quote.form.submitError;
+      setError(msg);
     } finally {
       setIsSubmitting(false);
     }
