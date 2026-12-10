@@ -62,7 +62,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2.5 font-bold text-white hover:text-sky-300 transition"
                 >
                   <Phone className="h-4 w-4 text-sky-400" />
-                  <span>{BUSINESS.phoneDisplay}</span>
+                  <span>Mario: {BUSINESS.phoneDisplay}</span>
                 </a>
               </li>
               <li>
@@ -71,7 +71,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2.5 font-semibold text-slate-200 hover:text-sky-300 transition"
                 >
                   <Phone className="h-4 w-4 text-sky-400" />
-                  <span>{BUSINESS.secondaryPhoneDisplay}</span>
+                  <span>{lang === 'es' ? 'Jesús' : 'Jesus'}: {BUSINESS.secondaryPhoneDisplay}</span>
                 </a>
               </li>
               <li>
