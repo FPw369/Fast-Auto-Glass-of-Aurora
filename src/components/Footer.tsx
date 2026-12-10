@@ -1,11 +1,10 @@
-import { Facebook, Globe, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Facebook, Globe, Mail, Phone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { BUSINESS, buildWhatsAppUrl } from '../data/business';
+import { BUSINESS } from '../data/business';
 import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   const { lang, setLang, t } = useLanguage();
-  const whatsappUrl = buildWhatsAppUrl(t.hero.whatsappPrefill);
 
   return (
     <footer className="bg-[#0B1528] text-slate-300 pb-24 md:pb-12">
@@ -68,13 +67,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 hover:text-white transition"
+                  href={BUSINESS.secondaryPhoneHref}
+                  className="inline-flex items-center gap-2.5 font-semibold text-slate-200 hover:text-sky-300 transition"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-400" />
-                  <span>WhatsApp: +1 331-454-1670</span>
+                  <Phone className="h-4 w-4 text-sky-400" />
+                  <span>{BUSINESS.secondaryPhoneDisplay}</span>
                 </a>
               </li>
               <li>

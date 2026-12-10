@@ -18,11 +18,9 @@ export const TRANSLATIONS = {
       headlineEnd: '',
       subtitle:
         'Cars, SUVs, commercial trucks, and semi-trailers — power window regulator and sunroof repair.',
-      ctaCall: 'Call (331) 454-1670',
-      ctaWhatsapp: 'WhatsApp Quote',
+      ctaCall: 'Call (331) 300-4530',
+      ctaSecondaryCall: 'Call (331) 454-1670',
       ctaQuote: 'Get a Free Quote',
-      whatsappPrefill:
-        'Hi Fast Auto Glass! I found you online and would like a quote for auto glass service.',
       trust1Title: 'Mobile Service',
       trust1Desc: 'Home, work, or roadside',
       trust2Title: 'All Vehicles',
@@ -101,7 +99,7 @@ export const TRANSLATIONS = {
       steps: [
         {
           num: '01',
-          title: 'Call, WhatsApp, or Send Info',
+          title: 'Call or Send Info',
           desc: 'Tell us your vehicle year, make, model, and which glass or window regulator needs work.',
         },
         {
@@ -160,18 +158,17 @@ export const TRANSLATIONS = {
         },
       ],
       areasTitle: 'Proudly Serving Aurora & Nearby Areas',
-      areasSubtitle: 'Not sure if we come to your town? Call or WhatsApp us — we cover surrounding areas too.',
+      areasSubtitle: 'Not sure if we come to your town? Give us a call — we cover surrounding areas too.',
     },
     quote: {
       eyebrow: 'Free Estimate',
       title: 'Get Your Fast Auto Glass Quote',
       directTitle: 'Prefer to Reach Us Directly?',
-      directSubtitle: 'Fastest response by phone call or WhatsApp message.',
-      callLabel: 'Call or Text Fast Auto Glass',
-      whatsappLabel: 'Chat on WhatsApp',
-      whatsappSub: 'Send a photo of your cracked glass for an even faster quote',
+      directSubtitle: 'Fastest response by phone call or text message.',
+      callLabel: 'Primary Line — Call or Text',
+      secondaryCallLabel: 'Secondary Line — Call or Text',
       emailLabel: 'Email',
-      locationLabel: 'Based In',
+      locationLabel: 'Location',
       locationValue: 'Aurora, IL & surrounding areas',
       hoursLabel: 'Availability',
       hoursValue: 'Mon-Sat • Always Open for Calls & Messages',
@@ -209,15 +206,14 @@ export const TRANSLATIONS = {
         notesPlaceholder: 'Rain sensor, heated glass, window stuck down, urgent timing, etc.',
         sendQuote: 'Submit Quote Request',
         sending: 'Sending...',
-        sendWhatsapp: 'Send via WhatsApp',
         copySummary: 'Copy Message',
         copied: 'Copied!',
         validationError: 'Please enter your name, phone number, and vehicle year/make/model.',
         submitError:
-          'Could not send right now. Please try WhatsApp or call us directly at (331) 454-1670.',
+          'Could not send right now. Please call us directly at (331) 300-4530 or (331) 454-1670.',
         readyTitle: 'Quote request sent!',
         readyDesc:
-          'Thank you! Your quote details have been sent to FastAutoGlassAurora@gmail.com. We will get back to you shortly — or call (331) 454-1670 for immediate help.',
+          'Thank you! Your quote details have been sent to FastAutoGlassAurora@gmail.com. We will get back to you shortly — or call (331) 300-4530 for immediate help.',
       },
     },
     footer: {
@@ -230,7 +226,7 @@ export const TRANSLATIONS = {
     },
     stickyMobile: {
       call: 'Call',
-      whatsapp: 'WhatsApp',
+      secondaryCall: 'Line 2',
       quote: 'Quote',
     },
   },
@@ -251,11 +247,9 @@ export const TRANSLATIONS = {
       headlineEnd: '',
       subtitle:
         'Autos, SUVs, camiones comerciales y tráilers — reparación de elevadores de ventanas y quemacocos.',
-      ctaCall: 'Llamar (331) 454-1670',
-      ctaWhatsapp: 'Cotizar por WhatsApp',
+      ctaCall: 'Llamar (331) 300-4530',
+      ctaSecondaryCall: 'Llamar (331) 454-1670',
       ctaQuote: 'Pedir Cotización Gratis',
-      whatsappPrefill:
-        '¡Hola Fast Auto Glass! Vi su página y me gustaría pedir una cotización.',
       trust1Title: 'Servicio a Domicilio',
       trust1Desc: 'Vamos a su casa, trabajo o taller',
       trust2Title: 'Todo Tipo de Vehículo',
@@ -334,7 +328,7 @@ export const TRANSLATIONS = {
       steps: [
         {
           num: '01',
-          title: 'Llame o Envíe WhatsApp',
+          title: 'Llame o Envíe sus Datos',
           desc: 'Compártanos el año, marca y modelo de su vehículo y qué vidrio o elevador necesita arreglar.',
         },
         {
@@ -393,16 +387,15 @@ export const TRANSLATIONS = {
         },
       ],
       areasTitle: 'Servicio en Aurora y Ciudades Cercanas',
-      areasSubtitle: '¿No ve su ciudad en la lista? Llámenos o escríbanos por WhatsApp — cubrimos áreas cercanas.',
+      areasSubtitle: '¿No ve su ciudad en la lista? Llámenos — cubrimos áreas cercanas.',
     },
     quote: {
       eyebrow: 'Cotización Sin Compromiso',
       title: 'Pida su Cotización Gratis Hoy',
       directTitle: '¿Prefiere Hablar Directamente con Nosotros?',
-      directSubtitle: 'Respuesta más rápida por llamada o mensaje de WhatsApp.',
-      callLabel: 'Llamar o Enviar Mensaje',
-      whatsappLabel: 'Escribir por WhatsApp',
-      whatsappSub: 'Puede mandar foto del vidrio dañado para cotizar aún más rápido',
+      directSubtitle: 'Respuesta más rápida por llamada o mensaje de texto.',
+      callLabel: 'Línea Principal — Llamar o Texto',
+      secondaryCallLabel: 'Segunda Línea — Llamar o Texto',
       emailLabel: 'Correo Electrónico',
       locationLabel: 'Ubicación',
       locationValue: 'Aurora, IL y alrededores',
@@ -442,15 +435,14 @@ export const TRANSLATIONS = {
         notesPlaceholder: 'Sensor de lluvia, ventana atascada, urgencia, etc.',
         sendQuote: 'Enviar Solicitud de Cotización',
         sending: 'Enviando...',
-        sendWhatsapp: 'Enviar por WhatsApp',
         copySummary: 'Copiar Mensaje',
         copied: '¡Copiado!',
         validationError: 'Por favor ingrese su nombre, teléfono y año/marca/modelo del vehículo.',
         submitError:
-          'No se pudo enviar en este momento. Por favor use WhatsApp o llámenos directo al (331) 454-1670.',
+          'No se pudo enviar en este momento. Por favor llámenos directo al (331) 300-4530 o (331) 454-1670.',
         readyTitle: '¡Solicitud de cotización enviada!',
         readyDesc:
-          '¡Gracias! Sus datos se enviaron a FastAutoGlassAurora@gmail.com. Le responderemos pronto — o llame al (331) 454-1670 para atención inmediata.',
+          '¡Gracias! Sus datos se enviaron a FastAutoGlassAurora@gmail.com. Le responderemos pronto — o llame al (331) 300-4530 para atención inmediata.',
       },
     },
     footer: {
@@ -463,7 +455,7 @@ export const TRANSLATIONS = {
     },
     stickyMobile: {
       call: 'Llamar',
-      whatsapp: 'WhatsApp',
+      secondaryCall: 'Línea 2',
       quote: 'Cotizar',
     },
   },

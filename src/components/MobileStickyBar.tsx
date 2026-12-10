@@ -1,10 +1,9 @@
-import { FileText, MessageCircle, Phone } from 'lucide-react';
+import { FileText, Phone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { BUSINESS, buildWhatsAppUrl } from '../data/business';
+import { BUSINESS } from '../data/business';
 
 export function MobileStickyBar() {
   const { t } = useLanguage();
-  const whatsappUrl = buildWhatsAppUrl(t.hero.whatsappPrefill);
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-2.5 shadow-[0_-4px_20px_rgba(15,23,42,0.12)] backdrop-blur-md md:hidden">
@@ -18,13 +17,11 @@ export function MobileStickyBar() {
         </a>
 
         <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white shadow-xs"
+          href={BUSINESS.secondaryPhoneHref}
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-800 px-3 py-2.5 text-xs font-bold text-white shadow-xs"
         >
-          <MessageCircle className="h-4 w-4" />
-          <span>{t.stickyMobile.whatsapp}</span>
+          <Phone className="h-4 w-4 text-sky-300" />
+          <span>{t.stickyMobile.secondaryCall}</span>
         </a>
 
         <a

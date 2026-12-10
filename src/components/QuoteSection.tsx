@@ -8,12 +8,11 @@ import {
   Loader2,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { BUSINESS, buildWhatsAppUrl } from '../data/business';
+import { BUSINESS } from '../data/business';
 
 interface QuoteSectionProps {
   selectedService?: string;
@@ -154,11 +153,7 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
     }
   };
 
-  const handleWhatsAppSubmit = () => {
-    if (!validate()) return;
-    const msg = buildFormattedMessage();
-    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
-  };
+  const previewMessage = isSubmitted ? buildFormattedMessage() : null;
 
   const handleCopy = async () => {
     if (!validate()) return;
@@ -171,10 +166,6 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
       // clipboard fallback not required
     }
   };
-
-  const previewMessage = isSubmitted ? buildFormattedMessage() : null;
-
-  const directWhatsApp = buildWhatsAppUrl(t.hero.whatsappPrefill);
 
   return (
     <section id="quote" className="bg-white py-16 sm:py-22 border-t border-slate-200/80">
@@ -225,19 +216,21 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
                   </div>
                 </a>
 
-                {/* WhatsApp Mario */}
+                {/* Secondary Phone */}
                 <a
-                  href={directWhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl bg-emerald-600 p-4 transition hover:bg-emerald-500"
+                  href={BUSINESS.secondaryPhoneHref}
+                  className="flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 p-4 transition hover:bg-white/10"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15">
-                    <MessageCircle className="h-5 w-5" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                    <Phone className="h-5 w-5 text-sky-300" />
                   </div>
                   <div>
-                    <p className="text-sm font-extrabold">{t.quote.whatsappLabel}</p>
-                    <p className="text-xs text-emerald-100">{t.quote.whatsappSub}</p>
+                    <p className="text-xs font-semibold text-slate-300">
+                      {t.quote.secondaryCallLabel}
+                    </p>
+                    <p className="text-lg font-extrabold tracking-tight text-white">
+                      {BUSINESS.secondaryPhoneDisplay}
+                    </p>
                   </div>
                 </a>
               </div>
@@ -512,15 +505,6 @@ export function QuoteSection({ selectedService }: QuoteSectionProps) {
                       <span>{t.quote.form.sendQuote}</span>
                     </>
                   )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleWhatsAppSubmit}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500 cursor-pointer"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>{t.quote.form.sendWhatsapp}</span>
                 </button>
 
                 <button

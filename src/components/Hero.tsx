@@ -1,10 +1,9 @@
-import { ArrowRight, CheckCircle2, CloudSnow, MessageCircle, Phone, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, CloudSnow, Phone, ShieldCheck, Truck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { BUSINESS, buildWhatsAppUrl } from '../data/business';
+import { BUSINESS } from '../data/business';
 
 export function Hero() {
   const { t } = useLanguage();
-  const whatsappUrl = buildWhatsAppUrl(t.hero.whatsappPrefill);
 
   return (
     <section
@@ -52,13 +51,11 @@ export function Hero() {
               </a>
 
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-500"
+                href={BUSINESS.secondaryPhoneHref}
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-slate-800 border border-white/15 px-6 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-slate-700"
               >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                <span>{t.hero.ctaWhatsapp}</span>
+                <Phone className="h-5 w-5 text-sky-300" aria-hidden="true" />
+                <span>{t.hero.ctaSecondaryCall}</span>
               </a>
 
               <a

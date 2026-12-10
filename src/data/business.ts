@@ -1,9 +1,10 @@
 export const BUSINESS = {
   name: 'Fast Auto Glass',
   contactPerson: 'Mario',
-  phoneDisplay: '(331) 454-1670',
-  phoneHref: 'tel:+13314541670',
-  whatsappNumber: '13314541670',
+  phoneDisplay: '(331) 300-4530',
+  phoneHref: 'tel:+13313004530',
+  secondaryPhoneDisplay: '(331) 454-1670',
+  secondaryPhoneHref: 'tel:+13314541670',
   email: 'FastAutoGlassAurora@gmail.com',
   facebookUrl: 'https://www.facebook.com/fastautoglass1066/',
   location: 'Aurora, IL',
@@ -246,7 +247,3 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     },
   },
 ];
-
-export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(message)}`;
-}
