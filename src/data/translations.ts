@@ -14,10 +14,10 @@ export const TRANSLATIONS = {
     hero: {
       badge: 'Aurora, IL & Fox Valley • Since 2016',
       headlineStart: 'Fast, Reliable',
-      headlineAccent: 'Mobile Auto Glass Repair',
-      headlineEnd: 'Right to Your Door.',
+      headlineAccent: 'Mobile Auto Glass Repair.',
+      headlineEnd: '',
       subtitle:
-        'Vehicle windshield replacement for cars, SUVs, commercial trucks, and semi-trailers — plus power window regulator and sunroof repair. Se habla Español.',
+        'Cars, SUVs, commercial trucks, and semi-trailers — power window regulator and sunroof repair.',
       ctaCall: 'Call (331) 454-1670',
       ctaWhatsapp: 'WhatsApp Quote',
       ctaQuote: 'Get a Free Quote',
@@ -247,10 +247,10 @@ export const TRANSLATIONS = {
     hero: {
       badge: 'Aurora, IL y Alrededores • Desde 2016',
       headlineStart: 'Reparación de Vidrios para Autos',
-      headlineAccent: 'Servicio Móvil Rápido y Confiable',
-      headlineEnd: 'Hasta Su Puerta.',
+      headlineAccent: 'Servicio Móvil Rápido y Confiable.',
+      headlineEnd: '',
       subtitle:
-        'Reemplazo de parabrisas para autos, SUVs, camiones comerciales y tráilers — además de reparación de elevadores de ventanas y quemacocos. Se habla español e inglés.',
+        'Autos, SUVs, camiones comerciales y tráilers — reparación de elevadores de ventanas y quemacocos.',
       ctaCall: 'Llamar (331) 454-1670',
       ctaWhatsapp: 'Cotizar por WhatsApp',
       ctaQuote: 'Pedir Cotización Gratis',
