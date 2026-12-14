@@ -60,8 +60,8 @@ export const TRANSLATIONS = {
           title: 'Mobile Service to You',
           description:
             'No need to drive with a cracked windshield. Our stocked Ford Transit mobile vans come directly to your home, workplace, or parking lot.',
-          image: '/images/trackhawk-finished.jpg',
-          imagePosition: 'center center',
+          image: '/images/mario-van.jpg',
+          imagePosition: 'center 35%',
           badge: 'We Come to You',
         },
         {
@@ -289,8 +289,8 @@ export const TRANSLATIONS = {
           title: 'Servicio a Domicilio',
           description:
             'No maneje con el vidrio roto. Nuestras camionetas equipadas llegan directamente a su casa, trabajo o estacionamiento en todo el área.',
-          image: '/images/trackhawk-finished.jpg',
-          imagePosition: 'center center',
+          image: '/images/mario-van.jpg',
+          imagePosition: 'center 35%',
           badge: 'Vamos Hasta Usted',
         },
         {
