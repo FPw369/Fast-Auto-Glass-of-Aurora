@@ -104,12 +104,12 @@ export function Hero() {
           {/* Right Authentic Photo Showcase */}
           <div className="lg:col-span-6">
             <div className="relative">
-              {/* Main Showcase Photo: Jeep Trackhawk + Branded Mobile Van */}
+              {/* Main Showcase Photo: Mario + Branded Blue Mobile Van */}
               <div className="overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl shadow-black/50">
                 <img
-                  src="/images/trackhawk-finished.jpg"
-                  alt="2019 Jeep Grand Cherokee Trackhawk windshield installation next to Fast Auto Glass mobile service van"
-                  className="aspect-[4/3] w-full object-cover"
+                  src="/images/mario-van.jpg"
+                  alt="Mario standing next to the blue Fast Auto Glass mobile service van"
+                  className="aspect-[4/3] w-full object-cover object-[center_35%]"
                 />
               </div>
 

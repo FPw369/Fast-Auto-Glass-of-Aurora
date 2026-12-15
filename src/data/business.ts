@@ -189,7 +189,7 @@ export const GALLERY_GROUPS: GalleryJobGroup[] = [
     id: 'ryder-box-truck',
     category: 'trucks',
     coverPosition: 'center center',
-    photos: Array.from({ length: 4 }, (_, i) => ({
+    photos: Array.from({ length: 5 }, (_, i) => ({
       src: `/images/jobs/ryder-${i + 1}.jpg`,
     })),
     en: {

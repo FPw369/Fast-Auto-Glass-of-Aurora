@@ -14,10 +14,10 @@ export function AboutSection() {
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/70">
               <img
-                src="/images/mario-van.jpg"
-                alt="Mario standing next to the blue Fast Auto Glass mobile service van"
+                src="/images/about-fast-ag.jpg"
+                alt="Fast Auto Glass mobile service van with rear windshield rack"
                 loading="lazy"
-                className="aspect-square w-full rounded-2xl object-cover object-center"
+                className="aspect-square w-full rounded-2xl object-cover object-[center_20%]"
               />
               <div className="mt-2 flex items-center justify-between rounded-2xl bg-slate-900 px-4 py-3 text-white">
                 <div>

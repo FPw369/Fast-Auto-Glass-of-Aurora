@@ -42,8 +42,8 @@ export const TRANSLATIONS = {
           title: 'Car & SUV Windshields',
           description:
             'Full windshield replacement for sedans, SUVs, pickups, and performance vehicles using clean prep and professional-grade urethane seals.',
-          image: '/images/hero-golf-r.jpg',
-          imagePosition: 'center 30%',
+          image: '/images/trackhawk-finished.jpg',
+          imagePosition: 'center center',
           badge: 'Most Popular',
         },
         {
@@ -271,8 +271,8 @@ export const TRANSLATIONS = {
           title: 'Parabrisas para Autos y SUVs',
           description:
             'Instalación completa de parabrisas para autos, camionetas y SUVs con preparación cuidadosa del marco y sellado profesional con uretano.',
-          image: '/images/hero-golf-r.jpg',
-          imagePosition: 'center 30%',
+          image: '/images/trackhawk-finished.jpg',
+          imagePosition: 'center center',
           badge: 'Más Solicitado',
         },
         {
