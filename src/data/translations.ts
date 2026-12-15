@@ -69,8 +69,8 @@ export const TRANSLATIONS = {
           title: 'Window Regulator Repair',
           description:
             'Car window stuck, falling into the door, or moving slowly? We diagnose and repair power window regulators so your windows work smoothly again.',
-          image: '/images/urethane-prep.jpg',
-          imagePosition: 'center 25%',
+          image: '/images/window-regulator.jpg',
+          imagePosition: 'center center',
           badge: 'Fast Fix',
         },
         {
@@ -298,8 +298,8 @@ export const TRANSLATIONS = {
           title: 'Reparación de Elevadores',
           description:
             '¿Su ventana se quedó trabada, se cayó o sube muy lento? Arreglamos elevadores de vidrios de autos para que funcionen como nuevos.',
-          image: '/images/urethane-prep.jpg',
-          imagePosition: 'center 25%',
+          image: '/images/window-regulator.jpg',
+          imagePosition: 'center center',
           badge: 'Solución Rápida',
         },
         {
