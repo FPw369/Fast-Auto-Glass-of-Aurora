@@ -78,8 +78,8 @@ export const TRANSLATIONS = {
           title: 'Panoramic & Sunroof Glass',
           description:
             'Experienced installation and weather-tight sealing for panoramic roof panels and sunroof glass on modern SUVs and crossovers.',
-          image: '/images/tucson-roof.jpg',
-          imagePosition: 'center 20%',
+          image: '/images/panoramic-roof.jpg',
+          imagePosition: 'center 22%',
           badge: 'Specialty Glass',
         },
         {
@@ -87,7 +87,7 @@ export const TRANSLATIONS = {
           title: 'Classic & Specialty Vehicles',
           description:
             'Patient, careful fitment for vintage cars, restoration projects, and hard-to-find glass with attention to trim and paint protection.',
-          image: '/images/classic-car.jpg',
+          image: '/images/classic-hotrod.jpg',
           imagePosition: 'center center',
           badge: 'Careful Fitment',
         },
@@ -307,8 +307,8 @@ export const TRANSLATIONS = {
           title: 'Techos Panorámicos y Quemacocos',
           description:
             'Instalación experta y sellado hermético contra agua para techos panorámicos y quemacocos en camionetas y vehículos modernos.',
-          image: '/images/tucson-roof.jpg',
-          imagePosition: 'center 20%',
+          image: '/images/panoramic-roof.jpg',
+          imagePosition: 'center 22%',
           badge: 'Vidrio Especial',
         },
         {
@@ -316,7 +316,7 @@ export const TRANSLATIONS = {
           title: 'Autos Clásicos y Especiales',
           description:
             'Cuidado especial y precisión para autos clásicos y de colección, protegiendo las molduras y la pintura en cada paso.',
-          image: '/images/classic-car.jpg',
+          image: '/images/classic-hotrod.jpg',
           imagePosition: 'center center',
           badge: 'Cuidado Especial',
         },
