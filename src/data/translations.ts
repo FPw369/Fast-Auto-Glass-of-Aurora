@@ -261,7 +261,7 @@ export const TRANSLATIONS = {
     },
     services: {
       eyebrow: 'Nuestros Servicios',
-      title: 'Instalación de Parabrisas y Reparación de Elevadores',
+      title: 'Servicios Integrales Para Ventanas de Automóviles',
       subtitle:
         'Ya sea un auto familiar, una camioneta deportiva, un clásico o un tráiler comercial, ofrecemos instalación limpia, segura y garantizada donde usted nos necesite.',
       requestQuote: 'Pedir cotización',
