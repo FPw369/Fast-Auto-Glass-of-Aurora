@@ -242,8 +242,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       badge: 'Aurora, IL y Alrededores • Desde 2016',
-      headlineStart: 'Reparación de Vidrios para Autos',
-      headlineAccent: 'Servicio Móvil Rápido y Confiable.',
+      headlineStart: 'Reparación rápida y fiable',
+      headlineAccent: 'de vidrio para automóviles.',
       headlineEnd: '',
       subtitle:
         'Autos, SUVs, camiones comerciales y tráilers — reparación de elevadores de ventanas y quemacocos.',
